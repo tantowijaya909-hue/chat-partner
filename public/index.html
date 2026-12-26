@@ -1,0 +1,30 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINGUORA</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"></head><body>
+<header><strong>LINGUORA</strong><span id="badge" hidden>Demo mode: balasan berupa skrip, bukan AI</span></header>
+<form id="login" hidden><h2>Masuk dulu, biar aku ingat kamu</h2>
+<input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Kata sandi" minlength="8" required>
+<button value="login">Masuk</button><button value="signup">Buat akun</button></form>
+<main>
+<section id="talk">
+ <div id="face" title="Ketuk untuk menyela"><i></i><i></i></div>
+ <p><small>Ketuk wajahku untuk menyela.</small></p>
+ <p id="status" role="status">Halo. Aku LINGUORA, AI yang pura-pura santai. Ngobrol yuk.</p>
+ <button id="mic">Mulai ngobrol</button> <button id="stop" hidden>Akhiri</button>
+ <form id="type" hidden><input name="text" aria-label="Ketik pesan" placeholder="Atau ketik di sini"><button>Kirim</button></form>
+ <div id="react" hidden>Candaannya? <button data-r="liked">Lucu</button><button data-r="disliked">Garing</button><button data-r="uncomfortable">Bikin nggak nyaman</button></div>
+ <div id="consent"></div><ol id="log" aria-live="polite"></ol>
+</section>
+<section id="language" hidden><h2>My Language</h2><p id="level"></p><meter id="meter" min="0" max="1"></meter><h3>Frasa terbaru</h3><ul id="phrases"></ul></section>
+<section id="settings" hidden><h2>Settings</h2>
+ <label>Nama panggilan<input id="name" maxlength="40"></label>
+ <label>Bahasa target<select id="target"><option value="en">Inggris</option><option value="tr">Turki (eksperimental)</option><option value="ja">Jepang (eksperimental)</option><option value="zh">Mandarin (eksperimental)</option></select></label>
+ <label>Koreksi<select id="mode"><option value="natural">Natural</option><option value="balanced">Balanced</option><option value="intensive">Intensive</option></select></label>
+ <label>Frekuensi humor<input id="humorLevel" type="range" min="0" max="3"></label>
+ <fieldset><legend>Jenis humor yang dimatikan</legend><div id="blocked"></div></fieldset><button id="resetHumor">Reset selera humor</button>
+ <p>Suara LINGUORA tetap sama di setiap sesi (diatur di server).</p>
+ <label><input id="transcript" type="checkbox"> Tampilkan transkrip</label>
+ <label><input id="memory" type="checkbox"> Aktifkan memori dan pembelajaran</label>
+ <h3>Yang aku ingat</h3><ul id="memories"></ul><button id="wipe">Hapus semua memori</button>
+</section></main>
+<nav><button data-tab="talk">Conversation</button><button data-tab="language">My Language</button><button data-tab="settings">Settings</button></nav>
+<script type="module" src="app.js"></script></body></html>

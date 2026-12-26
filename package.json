@@ -1,0 +1,3 @@
+{"name":"linguora","version":"0.1.0","type":"module","license":"MIT","engines":{"node":">=20"},
+"scripts":{"start":"node --env-file-if-exists=.env server/index.js","test":"node --test"},
+"dependencies":{"express":"^5.1.0"}}
